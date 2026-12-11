@@ -13,9 +13,10 @@ test('only /chord redirects to the original app',()=>{
  assert.deepEqual(config.redirects,[{source:'/chord',destination:'https://chord-private-staging.chirpy-zebra-8146.chatgpt.site/',permanent:false}])
  assert.equal(config.rewrites,undefined)
 })
-test('the homepage contains only the 59 BRAVO artwork',()=>{
+test('the homepage is a black sans-serif wordmark centered on white',()=>{
  const source=readFileSync('src/main.jsx','utf8')
- assert.ok(source.includes('<ShrineCity/>'))
- assert.ok(source.includes('className="bravo-name">BRAVO'))
- assert.doesNotMatch(source,/project-strip|Explore Chord|<Header|<Footer|<iframe/)
+ const style=readFileSync('src/styles.css','utf8')
+ assert.ok(source.includes('<h1>BRAVOFIVENINE</h1>'))
+ assert.doesNotMatch(source,/<ShrineCity|<Header|<Footer/)
+ for(const rule of ['place-items:center','min-height:100svh','background:#fff','color:#000','Arial,Helvetica,sans-serif'])assert.ok(style.includes(rule),rule)
 })
