@@ -5,7 +5,7 @@
   "redirects": [
     {
       "source": "/chord",
-      "destination": "https://chord-private-staging.chirpy-zebra-8146.chatgpt.site/",
+      "destination": "https://chord.bravofivenine.com/",
       "permanent": false
     }
   ]

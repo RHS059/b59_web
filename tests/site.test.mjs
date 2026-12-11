@@ -10,7 +10,7 @@ test('the shipped artwork and UI declare only Shrine Gate and white',()=>{
 })
 test('only /chord redirects to the original app',()=>{
  const config=JSON.parse(readFileSync('vercel.json','utf8'))
- assert.deepEqual(config.redirects,[{source:'/chord',destination:'https://chord-private-staging.chirpy-zebra-8146.chatgpt.site/',permanent:false}])
+ assert.deepEqual(config.redirects,[{source:'/chord',destination:'https://chord.bravofivenine.com/',permanent:false}])
  assert.equal(config.rewrites,undefined)
 })
 test('the homepage is a black sans-serif wordmark centered on white',()=>{

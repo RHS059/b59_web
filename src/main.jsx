@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Button } from './components/ui/button'
 import './styles.css'
 
-const appUrl='https://chord-private-staging.chirpy-zebra-8146.chatgpt.site'
+const appUrl='https://chord.bravofivenine.com'
 const path=location.pathname.replace(/\/+$/,'')||'/'
 function Home(){
   return <main id="main" className="wordmark-home">
