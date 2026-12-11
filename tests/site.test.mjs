@@ -8,13 +8,14 @@ test('the shipped artwork and UI declare only Shrine Gate and white',()=>{
   for(const [,hex] of colors) assert(allowed.has(hex.toLowerCase()),hex)
  }
 })
-test('Vercel serves the Chord landing page without rewriting unrelated paths',()=>{
+test('only /chord redirects to the original app',()=>{
  const config=JSON.parse(readFileSync('vercel.json','utf8'))
- assert.deepEqual(config.rewrites,[{source:'/chord',destination:'/index.html'}])
+ assert.deepEqual(config.redirects,[{source:'/chord',destination:'https://chord-private-staging.chirpy-zebra-8146.chatgpt.site/',permanent:false}])
+ assert.equal(config.rewrites,undefined)
 })
-test('the landing page keeps the pilot separate',()=>{
+test('the homepage contains only the 59 BRAVO artwork',()=>{
  const source=readFileSync('src/main.jsx','utf8')
- assert.match(source,/Sign-in required\. Public access isn’t open yet\./)
- assert.match(source,/const appUrl='https:\/\/chord-private-staging\.chirpy-zebra-8146\.chatgpt\.site'/)
- assert.doesNotMatch(source,/<iframe/)
+ assert.ok(source.includes('<ShrineCity/>'))
+ assert.ok(source.includes('className="bravo-name">BRAVO'))
+ assert.doesNotMatch(source,/project-strip|Explore Chord|<Header|<Footer|<iframe/)
 })

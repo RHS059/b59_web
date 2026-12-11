@@ -2,5 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/chord", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/chord",
+      "destination": "https://chord-private-staging.chirpy-zebra-8146.chatgpt.site/",
+      "permanent": false
+    }
+  ]
 }
